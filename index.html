@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 2: Ratios &amp; Rates Interactive Lab</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-alt: #eef2f7;
+      --text: #182230;
+      --muted: #526071;
+      --primary: #1d4ed8;
+      --primary-soft: #dbeafe;
+      --accent: #ea580c;
+      --accent-soft: #ffedd5;
+      --teal: #0f766e;
+      --teal-soft: #ccfbf1;
+      --success: #15803d;
+      --success-soft: #dcfce7;
+      --border: #d6dde6;
+      --radius: 14px;
+      --shadow: 0 6px 20px rgba(24, 34, 48, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #0f766e 100%);
+      color: #fff;
+      padding: 28px 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.75rem;
+      letter-spacing: -0.02em;
+    }
+
+    header p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 0.98rem;
+    }
+
+    nav.tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 20px 0 18px;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .panel {
+      display: none;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 1.25rem;
+    }
+
+    .card h3 {
+      margin: 18px 0 8px;
+      font-size: 1.05rem;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+    }
+
+    .pitcher-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .bars {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      align-items: end;
+      height: 160px;
+      padding: 12px;
+      background: #fff;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 100%;
+      gap: 6px;
+    }
+
+    .bar-fill {
+      width: 64px;
+      border-radius: 8px 8px 0 0;
+      transition: height 0.25s ease;
+      min-height: 8px;
+    }
+
+    .bar-oj { background: var(--accent); }
+    .bar-sw { background: #38bdf8; }
+
+    .dnl-wrap {
+      overflow-x: auto;
+      padding: 12px 6px;
+    }
+
+    .dnl-row {
+      display: flex;
+      align-items: center;
+      margin: 10px 0;
+    }
+
+    .dnl-label {
+      width: 165px;
+      flex-shrink: 0;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .dnl-ticks {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tick-cell {
+      width: 54px;
+      text-align: center;
+      padding: 6px 2px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tick-cell:hover {
+      border-color: var(--primary);
+    }
+
+    .tick-cell.selected {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .tick-cell.circled {
+      background: var(--accent-soft);
+      border: 2px solid var(--accent);
+      font-weight: 700;
+      color: var(--accent);
+      border-radius: 999px;
+    }
+
+    table.ratio-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+    }
+
+    table.ratio-table th,
+    table.ratio-table td {
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      text-align: center;
+    }
+
+    table.ratio-table th {
+      background: var(--surface-alt);
+      font-weight: 700;
+    }
+
+    input[type="number"],
+    input[type="text"],
+    select {
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      width: 120px;
+      background: #fff;
+    }
+
+    button.btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 9px 15px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    button.btn:hover { opacity: 0.92; }
+
+    button.btn.secondary {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    button.btn.teal {
+      background: var(--teal);
+    }
+
+    .feedback {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .feedback.ok {
+      display: block;
+      background: var(--success-soft);
+      color: var(--success);
+      border: 1px solid #86efac;
+    }
+
+    .feedback.info {
+      display: block;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid #93c5fd;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--teal-soft);
+      color: var(--teal);
+      margin-bottom: 6px;
+    }
+
+    .q-block {
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      margin-top: 14px;
+    }
+
+    .inline-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .progress-bar {
+      height: 10px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--teal);
+      transition: width 0.25s ease;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>Unit 2: Ratios &amp; Rates Interactive Lab</h1>
+      <p>Sparkling Orange Juice, Olive Oil Ratio Tables, Recess Double Number Lines &amp; Heart Rate Unit Rates</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <nav class="tabs" role="tablist" aria-label="Activity Modules">
+      <button class="tab-btn active" data-tab="juice" role="tab">1. Sparkling Orange Juice</button>
+      <button class="tab-btn" data-tab="practice" role="tab">2. Practice Problems (p. 305)</button>
+      <button class="tab-btn" data-tab="generator" role="tab">3. Practice Generator &amp; Mastery</button>
+    </nav>
+
+    <!-- MODULE 1: SPARKLING ORANGE JUICE -->
+    <section id="juice" class="panel active">
+      <div class="card">
+        <span class="badge">Recipe Ratio 4 : 5</span>
+        <h2>Huge Amount of Sparkling Orange Juice</h2>
+        <p class="muted">Noah's recipe for <strong>1 batch</strong> uses <strong>4 liters of orange juice</strong> and <strong>5 liters of soda water</strong>.</p>
+
+        <div class="grid-2">
+          <div class="pitcher-box">
+            <strong>Batch Mixer (0 to 10 Batches)</strong>
+            <div class="inline-row">
+              <label for="batchSlider">Batches: <strong id="batchVal">1</strong></label>
+              <input id="batchSlider" type="range" min="0" max="10" value="1" style="width:170px;" />
+              <button class="btn secondary" onclick="setBatch(9)">Jump to 9 Batches</button>
+            </div>
+            <div class="bars">
+              <div class="bar-col">
+                <div id="ojBar" class="bar-fill bar-oj" style="height:20%;"></div>
+                <small>OJ: <strong id="ojLiters">4 L</strong></small>
+              </div>
+              <div class="bar-col">
+                <div id="swBar" class="bar-fill bar-sw" style="height:25%;"></div>
+                <small>Soda: <strong id="swLiters">5 L</strong></small>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h3>1. Interactive Double Number Line (0–10 Batches)</h3>
+            <p class="muted">Click any batch column to highlight equivalent quantities.</p>
+            <div class="dnl-wrap">
+              <div class="dnl-row">
+                <div class="dnl-label">Orange Juice (L)</div>
+                <div id="ojDnl" class="dnl-ticks"></div>
+              </div>
+              <div class="dnl-row">
+                <div class="dnl-label">Soda Water (L)</div>
+                <div id="swDnl" class="dnl-ticks"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="q-block">
+          <h3>2. Batches for 36 L Orange Juice &amp; 45 L Soda Water</h3>
+          <div class="inline-row">
+            <label for="q2Input">Number of batches:</label>
+            <input id="q2Input" type="number" min="0" step="1" placeholder="e.g. 9" />
+            <button class="btn" onclick="checkQ2()">Check Answer</button>
+            <button class="btn secondary" onclick="toggleHint('q2Hint')">Hint</button>
+          </div>
+          <div id="q2Hint" class="feedback info">Divide 36 by 4 (and 45 by 5), or look at the 9th tick mark past 0.</div>
+          <div id="q2Fb" class="feedback"></div>
+        </div>
+
+        <div class="q-block">
+          <h3>3. Soda Water Needed for 400 Liters of Orange Juice</h3>
+          <div class="inline-row">
+            <label for="q3Input">Soda water (liters):</label>
+            <input id="q3Input" type="number" min="0" step="1" placeholder="liters" />
+            <button class="btn" onclick="checkQ3()">Check Answer</button>
+            <button class="btn secondary" onclick="toggleHint('q3Hint')">Hint</button>
+          </div>
+          <div id="q3Hint" class="feedback info">4 liters &times; 100 = 400 liters (100 batches). Multiply 5 liters by the same scale factor.</div>
+          <div id="q3Fb" class="feedback"></div>
+        </div>
+
+        <div class="q-block">
+          <h3>4. Orange Juice Needed for 455 Liters of Soda Water</h3>
+          <div class="inline-row">
+            <label for="q4Input">Orange juice (liters):</label>
+            <input id="q4Input" type="number" min="0" step="1" placeholder="liters" />
+            <button class="btn" onclick="checkQ4()">Check Answer</button>
+            <button class="btn secondary" onclick="toggleHint('q4Hint')">Hint</button>
+          </div>
+          <div id="q4Hint" class="feedback info">Find the number of batches first: 455 &divide; 5 = 91 batches. Then multiply 4 liters &times; 91.</div>
+          <div id="q4Fb" class="feedback"></div>
+        </div>
+
+        <div class="q-block">
+          <h3>5. Why Is a Double Number Line Troublesome for Questions 3 &amp; 4?</h3>
+          <div class="inline-row">
+            <select id="q5Select" style="width:auto;">
+              <option value="">-- Choose best explanation --</option>
+              <option value="large">Numbers like 400 L and 500 L require too many tick marks and space</option>
+              <option value="notprop">Orange juice and soda water are not proportional</option>
+              <option value="sub">You must subtract 1 instead of multiplying</option>
+            </select>
+            <button class="btn" onclick="checkQ5()">Check Answer</button>
+          </div>
+          <div id="q5Fb" class="feedback"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 2: PRACTICE PROBLEMS (PAGE 305) -->
+    <section id="practice" class="panel">
+      <div class="card">
+        <span class="badge">Page 305</span>
+        <h2>Problem 3: Olive Oil Production</h2>
+        <p class="muted">It takes <strong>20 pounds of olives</strong> to make <strong>3 liters of olive oil</strong>. Complete the table for 100 pounds and 3,000 pounds.</p>
+        <div class="inline-row">
+          <button class="btn secondary" onclick="toggleScaleNote()">Toggle Scale Factors (&times;5 and &times;30)</button>
+        </div>
+        <div id="scaleNote" class="feedback info">Row 1 &rarr; Row 2: 20 &times; <strong>5</strong> = 100 lb &rarr; 3 &times; 5 = 15 L. Row 2 &rarr; Row 3: 100 &times; <strong>30</strong> = 3,000 lb &rarr; 15 &times; 30 = 450 L.</div>
+
+        <table class="ratio-table">
+          <thead>
+            <tr>
+              <th>Olives (pounds)</th>
+              <th>Olive Oil (liters)</th>
+              <th>Check</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>20</td>
+              <td>3</td>
+              <td>Given</td>
+            </tr>
+            <tr>
+              <td>100</td>
+              <td><input id="oil100" type="number" placeholder="?" /></td>
+              <td><button class="btn" onclick="checkOil()">Check Table</button></td>
+            </tr>
+            <tr>
+              <td>3,000</td>
+              <td><input id="oil3000" type="number" placeholder="?" /></td>
+              <td><button class="btn secondary" onclick="fillOil()">Show Solution</button></td>
+            </tr>
+          </tbody>
+        </table>
+        <div id="oilFb" class="feedback"></div>
+      </div>
+
+      <div class="card">
+        <span class="badge">Unit 2, Lesson 6</span>
+        <h2>Problem 4: School Recess Ratio (2 Adults : 24 Children)</h2>
+        <p class="muted"><strong>a.</strong> Click each tick mark on the double number line to cycle its value. <strong>b.</strong> Select and <strong>Circle</strong> how many adults are needed for <strong>72 children</strong>.</p>
+        <div class="inline-row">
+          <button class="btn secondary" onclick="autoFillRecess()">Auto-Label Tick Marks</button>
+          <button class="btn teal" onclick="checkRecess()">Check 72 Children Answer</button>
+        </div>
+        <div class="dnl-wrap">
+          <div class="dnl-row">
+            <div class="dnl-label">Number of adults</div>
+            <div id="adultsLine" class="dnl-ticks"></div>
+          </div>
+          <div class="dnl-row">
+            <div class="dnl-label">Number of children</div>
+            <div id="childrenLine" class="dnl-ticks"></div>
+          </div>
+        </div>
+        <div id="recessFb" class="feedback"></div>
+      </div>
+
+      <div class="card">
+        <span class="badge">Unit 2, Lesson 10</span>
+        <h2>Problem 5: Jada's Heart Rate Comparison</h2>
+        <p class="muted">Basketball: <strong>160 beats per minute</strong>. Jogging: <strong>25 beats in 10 seconds</strong> (at a constant rate).</p>
+        <div class="inline-row">
+          <label for="jogBpmInput">Jogging rate (beats per minute):</label>
+          <input id="jogBpmInput" type="number" placeholder="bpm" />
+          <label for="higherAct">Higher heart rate:</label>
+          <select id="higherAct" style="width:auto;">
+            <option value="">-- Select --</option>
+            <option value="basketball">Playing basketball</option>
+            <option value="jogging">Jogging</option>
+          </select>
+          <button class="btn" onclick="checkHeart()">Check Reasoning</button>
+        </div>
+        <div id="heartFb" class="feedback"></div>
+      </div>
+    </section>
+
+    <!-- MODULE 3: GENERATOR & MASTERY -->
+    <section id="generator" class="panel">
+      <div class="card">
+        <h2>Mastery Progress</h2>
+        <p class="muted">Completed checks: <strong id="masteryCount">0</strong> / <strong id="masteryTotal">7</strong> core worksheet checks</p>
+        <div class="progress-bar"><div id="masteryBar" class="progress-fill"></div></div>
+      </div>
+
+      <div class="card">
+        <h2>Random Ratio &amp; Unit-Rate Practice Generator</h2>
+        <p class="muted">Generate extra problems modeled on your worksheets.</p>
+        <div class="inline-row">
+          <button class="btn teal" onclick="newGenProblem()">New Practice Problem</button>
+        </div>
+        <div class="q-block">
+          <p id="genPrompt" style="font-weight:600;"></p>
+          <div class="inline-row">
+            <input id="genAnswer" type="number" placeholder="Your answer" />
+            <button class="btn" onclick="checkGenProblem()">Check</button>
+            <button class="btn secondary" onclick="toggleHint('genHint')">Show Hint</button>
+          </div>
+          <div id="genHint" class="feedback info"></div>
+          <div id="genFb" class="feedback"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const completed = new Set();
+    const TOTAL_CHECKS = 7;
+
+    function markDone(key) {
+      completed.add(key);
+      document.getElementById("masteryCount").textContent = completed.size;
+      document.getElementById("masteryTotal").textContent = TOTAL_CHECKS;
+      const pct = Math.round((completed.size / TOTAL_CHECKS) * 100);
+      document.getElementById("masteryBar").style.width = pct + "%";
+    }
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    function toggleHint(id) {
+      const el = document.getElementById(id);
+      el.style.display = el.style.display === "block" ? "none" : "block";
+    }
+
+    function showFb(id, ok, msg) {
+      const el = document.getElementById(id);
+      el.className = "feedback " + (ok ? "ok" : "info");
+      el.textContent = msg;
+    }
+
+    // Build Juice Double Number Line (0 to 10 batches)
+    let selectedBatch = 1;
+    const ojDnl = document.getElementById("ojDnl");
+    const swDnl = document.getElementById("swDnl");
+
+    for (let b = 0; b <= 10; b++) {
+      const ojCell = document.createElement("button");
+      ojCell.type = "button";
+      ojCell.className = "tick-cell";
+      ojCell.textContent = b * 4;
+      ojCell.onclick = () => setBatch(b);
+      ojDnl.appendChild(ojCell);
+
+      const swCell = document.createElement("button");
+      swCell.type = "button";
+      swCell.className = "tick-cell";
+      swCell.textContent = b * 5;
+      swCell.onclick = () => setBatch(b);
+      swDnl.appendChild(swCell);
+    }
+
+    function setBatch(b) {
+      selectedBatch = b;
+      document.getElementById("batchSlider").value = b;
+      document.getElementById("batchVal").textContent = b;
+      const oj = b * 4;
+      const sw = b * 5;
+      document.getElementById("ojLiters").textContent = oj + " L";
+      document.getElementById("swLiters").textContent = sw + " L";
+      document.getElementById("ojBar").style.height = (b * 9 + 6) + "%";
+      document.getElementById("swBar").style.height = (b * 9 + 6) + "%";
+
+      [...ojDnl.children].forEach((c, idx) => c.classList.toggle("selected", idx === b));
+      [...swDnl.children].forEach((c, idx) => c.classList.toggle("selected", idx === b));
+    }
+
+    document.getElementById("batchSlider").addEventListener("input", (e) => {
+      setBatch(Number(e.target.value));
+    });
+    setBatch(1);
+
+    function checkQ2() {
+      const v = Number(document.getElementById("q2Input").value);
+      if (v === 9) {
+        markDone("q2");
+        showFb("q2Fb", true, "Correct! 36 ÷ 4 = 9 and 45 ÷ 5 = 9, so 9 batches are made.");
+      } else {
+        showFb("q2Fb", false, "Not quite. Check how many times 4 L goes into 36 L and 5 L goes into 45 L.");
+      }
+    }
+
+    function checkQ3() {
+      const v = Number(document.getElementById("q3Input").value);
+      if (v === 500) {
+        markDone("q3");
+        showFb("q3Fb", true, "Correct! 400 ÷ 4 = 100 batches, and 100 × 5 L = 500 liters of soda water.");
+      } else {
+        showFb("q3Fb", false, "Try multiplying 5 liters by the scale factor from 4 liters to 400 liters (×100).");
+      }
+    }
+
+    function checkQ4() {
+      const v = Number(document.getElementById("q4Input").value);
+      if (v === 364) {
+        markDone("q4");
+        showFb("q4Fb", true, "Correct! 455 ÷ 5 = 91 batches, and 91 × 4 L = 364 liters of orange juice.");
+      } else {
+        showFb("q4Fb", false, "Divide 455 by 5 first to find the number of batches, then multiply by 4.");
+      }
+    }
+
+    function checkQ5() {
+      const v = document.getElementById("q5Select").value;
+      if (v === "large") {
+        markDone("q5");
+        showFb("q5Fb", true, "Correct! Drawing 100 tick marks to reach 400 L or 500 L is impractical and takes too much space.");
+      } else {
+        showFb("q5Fb", false, "Think about how many tick marks it would take to reach 400 or 500 on a double number line.");
+      }
+    }
+
+    function toggleScaleNote() {
+      const el = document.getElementById("scaleNote");
+      el.style.display = el.style.display === "block" ? "none" : "block";
+    }
+
+    function checkOil() {
+      const v100 = Number(document.getElementById("oil100").value);
+      const v3000 = Number(document.getElementById("oil3000").value);
+      if (v100 === 15 && v3000 === 450) {
+        markDone("oil");
+        showFb("oilFb", true, "Correct! 100 lb gives 15 liters (3 × 5) and 3,000 lb gives 450 liters (15 × 30).");
+      } else {
+        showFb("oilFb", false, "Check your values: 100 lb should be 15 L, and 3,000 lb should be 450 L.");
+      }
+    }
+
+    function fillOil() {
+      document.getElementById("oil100").value = 15;
+      document.getElementById("oil3000").value = 450;
+      checkOil();
+    }
+
+    // Problem 4: Recess Double Number Line
+    const adultSteps = [0, 2, 4, 6, 8];
+    const childSteps = [0, 24, 48, 72, 96];
+    let adultVals = [0, 2, null, null, 8];
+    let childVals = [0, 24, null, null, 96];
+    let circledAdultIdx = null;
+
+    const adultsLine = document.getElementById("adultsLine");
+    const childrenLine = document.getElementById("childrenLine");
+
+    function renderRecess() {
+      adultsLine.innerHTML = "";
+      childrenLine.innerHTML = "";
+
+      adultVals.forEach((val, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "tick-cell" + (circledAdultIdx === idx ? " circled" : "");
+        btn.textContent = val === null ? "?" : val;
+        btn.title = "Click to cycle adult value; click 6 to circle answer for 72 children";
+        btn.onclick = () => {
+          if (idx === 1 || idx === 0 || idx === 4) {
+            if (val === 6) circledAdultIdx = idx;
+            renderRecess();
+            return;
+          }
+          const next = val === null ? 4 : (val === 4 ? 6 : null);
+          adultVals[idx] = next;
+          if (idx === 3 && next === 6) circledAdultIdx = 3;
+          renderRecess();
+        };
+        adultsLine.appendChild(btn);
+      });
+
+      childVals.forEach((val, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "tick-cell" + (idx === 3 && val === 72 ? " selected" : "");
+        btn.textContent = val === null ? "?" : val;
+        btn.onclick = () => {
+          if (idx === 2) childVals[2] = childVals[2] === 48 ? null : 48;
+          if (idx === 3) childVals[3] = childVals[3] === 72 ? null : 72;
+          renderRecess();
+        };
+        childrenLine.appendChild(btn);
+      });
+    }
+
+    function autoFillRecess() {
+      adultVals = [...adultSteps];
+      childVals = [...childSteps];
+      circledAdultIdx = 3;
+      renderRecess();
+    }
+
+    function checkRecess() {
+      if (circledAdultIdx === 3 && adultVals[3] === 6) {
+        markDone("recess");
+        showFb("recessFb", true, "Correct! 6 adults are needed for 72 children (circled above 72 on the bottom line).");
+      } else {
+        showFb("recessFb", false, "Label the 4th tick mark on top as 6 and click it to circle it above 72 children.");
+      }
+    }
+    renderRecess();
+
+    function checkHeart() {
+      const bpm = Number(document.getElementById("jogBpmInput").value);
+      const act = document.getElementById("higherAct").value;
+      if (bpm === 150 && act === "basketball") {
+        markDone("heart");
+        showFb("heartFb", true, "Correct! 25 beats in 10 seconds × 6 = 150 beats per minute while jogging, which is less than 160 bpm playing basketball.");
+      } else {
+        showFb("heartFb", false, "Multiply 25 beats by 6 (since 10s × 6 = 60s = 1 min) to get 150 bpm, then compare with 160 bpm.");
+      }
+    }
+
+    // Practice Generator
+    let genSolution = null;
+    function newGenProblem() {
+      const mode = Math.floor(Math.random() * 3);
+      document.getElementById("genFb").style.display = "none";
+      document.getElementById("genHint").style.display = "none";
+      document.getElementById("genAnswer").value = "";
+
+      if (mode === 0) {
+        const a = [2, 3, 4, 5][Math.floor(Math.random() * 4)];
+        const b = [6, 7, 8, 9][Math.floor(Math.random() * 4)];
+        const mult = [4, 6, 8, 10][Math.floor(Math.random() * 4)];
+        genSolution = b * mult;
+        document.getElementById("genPrompt").textContent =
+          `A recipe uses ${a} cups of flour for every ${b} cups of oats. How many cups of oats are needed for ${a * mult} cups of flour?`;
+        document.getElementById("genHint").textContent =
+          `Find the scale factor: ${a * mult} ÷ ${a} = ${mult}. Multiply ${b} by ${mult}.`;
+      } else if (mode === 1) {
+        const beats = [20, 22, 24, 28, 30][Math.floor(Math.random() * 5)];
+        genSolution = beats * 6;
+        document.getElementById("genPrompt").textContent =
+          `A runner's heart beats ${beats} times in 10 seconds at a constant rate. How many beats per minute is that?`;
+        document.getElementById("genHint").textContent =
+          `There are 60 seconds in 1 minute (10 seconds × 6 = 60 seconds). Multiply ${beats} × 6.`;
+      } else {
+        const per = [5, 10, 15, 25][Math.floor(Math.random() * 4)];
+        const mult = [4, 5, 6, 8][Math.floor(Math.random() * 4)];
+        genSolution = per * mult;
+        document.getElementById("genPrompt").textContent =
+          `A machine produces ${per} items every 2 minutes. How many items does it produce in ${2 * mult} minutes at a constant rate?`;
+        document.getElementById("genHint").textContent =
+          `Scale factor for time: ${2 * mult} ÷ 2 = ${mult}. Multiply ${per} × ${mult}.`;
+      }
+    }
+
+    function checkGenProblem() {
+      const val = Number(document.getElementById("genAnswer").value);
+      if (val === genSolution) {
+        showFb("genFb", true, `Correct! The answer is ${genSolution}.`);
+      } else {
+        showFb("genFb", false, "Not quite. Try checking the scale factor or unit rate and try again.");
+      }
+    }
+    newGenProblem();
+  </script>
+</body>
+</html>
